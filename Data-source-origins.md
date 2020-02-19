@@ -4,8 +4,8 @@ Sources:
 * Natural Earth, https://www.naturalearthdata.com/downloads/
 
 
-|  Layer | OSM Planet | OSM Data |  Natural Earth |  Other | Notes
-|-------|:------:|:----:|:----:|:----:|----| 
+|  Layer | OSM Planet | OSM Data |  Natural Earth |  Other 
+|-------|:------:|:----:|:----:|:----:|
 |simplified_water_polygons| |X|X|
 |water_polygons| |X| | |
 |land_polygons| |X | | |
@@ -16,7 +16,7 @@ Sources:
 |landusages|X|  || |
 |waterareas|X|  || |
 |waterways|X| |  | |
-|builtup_area| | | |X|This dataset has been discontinued, used to come from VMAP0, openstreetmap.org stopped using it end of 2017
+|builtup_area| | | |X [1]|
 |ne_10m_admin_0_boundary_lines_land| | |X| |
 |osm_boundary|X| | | |
 |osm_transport_areas|X| | | |
@@ -29,3 +29,5 @@ Sources:
 |osm_places|X| | | |
 |osm_amenities|X| | | |
 |osm_transport_points|X| | | |
+
+[1]: This dataset has been discontinued, used to come from VMAP0, openstreetmap.org stopped using it end of 2017

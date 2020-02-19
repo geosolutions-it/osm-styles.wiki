@@ -4,7 +4,7 @@ Sources:
 * Natural Earth
 * 
 
-|  Layer | OSM Planet | OSM Data |  NaturalEarth |  Other | Notes
+|  Layer | OSM Planet | OSM Data |  Natural Earth |  Other | Notes
 |-------|:------:|:----:|:----:|:----:|----| 
 |osm:simplified_water_polygons| |X|X|
 |osm:water_polygons| |X| | |

@@ -1,5 +1,19 @@
 The "geopackage" branch contains a variant of the configuration where both the low and high resolution datasets are stored in GeoPackage files. This is good for self-contained tests and in general for smaller areas (e.g., single state).
 
+## Getting started with a sample GeoPackage
+
+Want to give the data directory a spin without having to go through the OSM data import? No problem,
+we got you covered with a sample dataset from New York.
+
+Basically:
+
+* Clone the GeoPackage branch, which will be used as the data directory
+* Run all steps in the main [README](https://github.com/geosolutions-it/osm-styles/blob/master/README.md), with the exclusion of the the imposm part.
+* In addition to the `osm-lowres.gpkg` file, download [osm-ny.gpkg](https://www.dropbox.com/s/fkvhn124b7grl35/osm-ny.gpkg?dl=1) and place it too in the `data` subfolder, on the side of `osm-lowres.gpkg`.
+* Start GeoServer. It should be working out of the box.
+
+## Creating your GeoPackage
+
 In order to create the high resolution OSM file (in the data dir `osm-ny.gpkg`) one should import the data into PostGIS as usual, as imposm only targets that data store at the moment.
 
 One can then export into a GeoPackage using `ogr2gr`, e.g.:

@@ -1,6 +1,6 @@
 The "geopackage" branch contains a variant of the configuration where both the low and high resolution datasets are stored in GeoPackage files. This is good for self-contained tests and in general for smaller areas (e.g., single state).
 
-In order to create the "osm.gpkg" file one should import the data into PostGIS as usual, as imposm only targets that data store at the moment.
+In order to create the high resolution OSM file (in the data dir `osm-ny.gpkg`) one should import the data into PostGIS as usual, as imposm only targets that data store at the moment.
 
 Then it's possible to export into a GeoPackage using `ogr2gr`, e.g.:
 

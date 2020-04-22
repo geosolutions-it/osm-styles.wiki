@@ -1,4 +1,4 @@
-The "geopackage" branch contains a variant of the configuration where both the low and high resolution datasets are stored in GeoPackage files. This is good for self-contained tests and in general for smaller areas (e.g., single state).
+The [geopackage](https://github.com/geosolutions-it/osm-styles/tree/geopackage) branch contains a variant of the configuration where both the low and high resolution datasets are stored in GeoPackage files. This is good for self-contained tests and in general for smaller areas (e.g., single state).
 
 ## Getting started with a sample GeoPackage
 

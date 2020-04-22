@@ -2,7 +2,7 @@ The "geopackage" branch contains a variant of the configuration where both the l
 
 In order to create the high resolution OSM file (in the data dir `osm-ny.gpkg`) one should import the data into PostGIS as usual, as imposm only targets that data store at the moment.
 
-Then it's possible to export into a GeoPackage using `ogr2gr`, e.g.:
+One can then export into a GeoPackage using `ogr2gr`, e.g.:
 
 ```
  ogr2ogr  -f GPKG osm.gpkg PG:'dbname=osm_styles schemas=import'

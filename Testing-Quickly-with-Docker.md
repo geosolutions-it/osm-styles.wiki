@@ -29,15 +29,15 @@ You should see the following:
 
 ![osm-osm](https://user-images.githubusercontent.com/325433/80013490-417c8e00-84cf-11ea-948d-ae6bddcb7ba6.png)
 
-**Warning**: For the other layers in the default preview you'll get get a blank map when previewing them. You'll have to zoom to the New York area to make them show up. Here is how:
+**Warning**: For the other layers in the default preview you'll get get a blank map when previewing them, due to scale dependencies, as they contain too much data to be displayed at world scale, or at low zoom levels in general. You'll have to zoom to the New York area to make them show up. Here is how.
 
-The preview generates a WMS request that needs to be tweaked so you have the correct zoom level and some background layers.
+The preview uses the layer bounds, which normally would cover the entire globe. generates. It can be tweaked so that you limit it to the NY area, and adding some background layers for visual reference.
 
-You can use this request as a *template*, which allready contains a proper bbox for New York (i.e. -8340499.1954,4872419.8459,-8004176.2709,5072684.8600 in EPSG 3857) and background layers (i.e. `simplified_land_polygons` and `osm:land_polygons`):
+You can use this request as a *template*, which already contains a proper bbox for New York (i.e. -8340499.1954,4872419.8459,-8004176.2709,5072684.8600 in EPSG 3857) and background layers (i.e. `simplified_land_polygons` and `osm:land_polygons`):
 
 http://localhost:8081/geoserver/osm/wms?service=WMS&version=1.1.0&request=GetMap&layers=simplified_land_polygons,osm:land_polygons,osm:builtup_area&bbox=-8340499.1954,4872419.8459,-8004176.2709,5072684.8600&width=768&height=353&srs=EPSG%3A3857&format=application/openlayers
 
-In this case, you will see builtup areas, becuase we added `osm:builtup_area` in the layer parameter values after the background layers.
+In this case, you will see builtup areas, because we added `osm:builtup_area` in the layer parameter values after the background layers.
 
 If you want to see another layer replace `osm:builtup_area` with the new layer name. For example to see the roads use `osm:roads`:
 

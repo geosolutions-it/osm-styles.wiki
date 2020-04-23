@@ -13,19 +13,37 @@ http://localhost:8081/geoserver
 
 Click on **Layer Preview** to preview layers.
 
-The OSM layers are towards the end of the first page and are have a green icon. The second page also provides some osm styles layers.
+![Layer Preview](images/layer-preview.png)
 
-and preview the "osm:osm" layer group: 
+The OSM layers are towards the end of the first page and have a green icon. green icon. The second page also provides some osm styles layers.
+
+![OSM Layers on 1st Page](images/osm-good-layers-1.png)
+
+![OSM Layers on 2nd Page](images/osm-good-layers-2.png)
+
+An example request is as follows:
 
 http://localhost:8081/geoserver/osm/wms?service=WMS&version=1.1.0&request=GetMap&layers=osm%3Aosm&bbox=-2.0037508342789244E7%2C-2.00489661040146E7%2C2.0037508342789244E7%2C2.0048966104014594E7&width=767&height=768&srs=EPSG%3A3857&format=application/openlayers
 
+You should see the following:
+
 ![osm-osm](https://user-images.githubusercontent.com/325433/80013490-417c8e00-84cf-11ea-948d-ae6bddcb7ba6.png)
 
-**Warning**: most of the single layers have scale dependencies, you'll be greeted by a blank map when previewing them. You'll have to zoom in over a "land" area in order to make them show up. It's easier to do if you set a background layer to guide you. 
+**Warning**: For the other layers in the default preview you'll get get a blank map when previewing them. You'll have to zoom to the New York area to make them show up. Here is how:
 
-For example, in order to see `osm:waterareas` best, open its the map preview first, and then change the URL, add `simplified_land_polygons,osm:land_polygons,` before the `osm:waterareas` layer name, like this:
+The preview generates a WMS request that needs to be tweaked so you have the correct zoom level and some background layers.
 
-http://localhost:8081/geoserver/osm/wms?service=WMS&version=1.1.0&request=GetMap&layers=simplified_land_polygons,osm:land_polygons,osm%3Awaterareas&bbox=282189.9375%2C6383784.5%2C715967.625%2C6712775.0&width=768&height=582&srs=EPSG%3A3857&format=application/openlayers
+You can use this request as a *template*, which allready contains a proper bbox for New York (i.e. -8340499.1954,4872419.8459,-8004176.2709,5072684.8600 in EPSG 3857) and background layers (i.e. `simplified_land_polygons` and `osm:land_polygons`):
 
-Then it's going to be easy to zoom in into an area where the data is available (remember the sample dataset covers New York set).
+http://localhost:8081/geoserver/osm/wms?service=WMS&version=1.1.0&request=GetMap&layers=simplified_land_polygons,osm:land_polygons,osm:builtup_area&bbox=-8340499.1954,4872419.8459,-8004176.2709,5072684.8600&width=768&height=353&srs=EPSG%3A3857&format=application/openlayers
+
+In this case, you will see builtup areas, becuase we added `osm:builtup_area` in the layer parameter values after the background layers.
+
+If you want to see another layer replace `osm:builtup_area` with the new layer name. For example to see the roads use `osm:roads`:
+
+http://localhost:8081/geoserver/osm/wms?service=WMS&version=1.1.0&request=GetMap&layers=simplified_land_polygons,osm:land_polygons,osm:roads&bbox=-8340499.1954,4872419.8459,-8004176.2709,5072684.8600&width=768&height=353&srs=EPSG%3A3857&format=application/openlayers
+
+You should see the following:
+
+![OSM Roads](images/roads.png)
 

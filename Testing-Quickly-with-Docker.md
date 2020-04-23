@@ -15,7 +15,7 @@ Click on **Layer Preview** to preview layers.
 
 ![Layer Preview](images/layer-preview.png)
 
-The OSM layers are towards the end of the first page and have a green icon. green icon. The second page also provides some osm styles layers.
+The OSM layers groups are towards the end of the first page and have a green icon. The second page also provides some osm styles layer groups.
 
 ![OSM Layers on 1st Page](images/osm-good-layers-1.png)
 

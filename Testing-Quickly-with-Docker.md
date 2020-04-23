@@ -5,6 +5,8 @@ docker pull geosolutionsit/geoserver:osm-styles-2.16.2-ny
 docker run -p 8081:8080 geosolutionsit/geoserver:osm-styles-2.16.2-ny
 ```
 
+The Docker image is 3.6 GB.
+
 Then connect to GeoServer on port 8081:
 
 http://localhost:8081/geoserver
